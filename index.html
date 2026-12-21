@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentation. | SONIC BLUE ARCHIVE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        
+            :root {
+                --bg-color: #f0f9ff;
+                --text-main: #1e293b;
+                --accent-color: #0055ff;
+                --accent-dim: #93c5fd;
+                --grid-line: #e2e8f0;
+                --scan-line: rgba(0, 85, 255, 0.03);
+                --container-bg: rgba(255, 255, 255, 0.95);
+                --box-bg: #f8fafc;
+                --border-color: #cbd5e1;
+            }
+            body {
+                background-color: var(--bg-color);
+                color: var(--text-main);
+                font-family: 'Share Tech Mono', "BIZ UDGothic", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, monospace;
+                line-height: 1.8;
+                margin: 0; padding: 0;
+                min-height: 100vh;
+                display: flex; justify-content: center; align-items: center;
+                background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+                background-size: 20px 20px;
+                overflow-x: hidden;
+            }
+            body::after {
+                content: ""; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+                background: linear-gradient(to bottom, var(--scan-line) 50%, rgba(255, 255, 255, 0.2) 50%);
+                background-size: 100% 4px; pointer-events: none; z-index: 10;
+            }
+            @keyframes flicker {
+                0% { opacity: 0.99; } 50% { opacity: 0.98; } 100% { opacity: 0.99; }
+            }
+            .reader-container {
+                width: 100%; max-width: 800px; min-height: 90vh; margin: 2rem;
+                background: var(--container-bg); 
+                border: 1px solid var(--accent-color);
+                box-shadow: 0 0 50px rgba(0, 85, 255, 0.15);
+                position: relative; padding: 3rem;
+                border-top: 4px solid var(--accent-color);
+                display: flex; flex-direction: column;
+                animation: flicker 0.2s infinite;
+            }
+            .stamp-top-secret {
+                position: absolute; top: 2rem; right: 2rem;
+                border: 4px double var(--accent-color); color: var(--accent-color);
+                font-family: 'Share Tech Mono', sans-serif; font-size: 1.5rem; font-weight: bold;
+                padding: 0.5rem 1rem; text-transform: uppercase; transform: rotate(-12deg); opacity: 0.2; letter-spacing: 2px;
+                pointer-events: none;
+            }
+            h1 { font-size: 1.5rem; border-bottom: 2px solid var(--accent-color); padding-bottom: 0.5rem; margin-bottom: 2rem; letter-spacing: 0.05em; color: var(--text-main); }
+            
+            .meta-info { font-size: 0.8rem; color: #64748b; margin-bottom: 2rem; font-family: 'Share Tech Mono', monospace; display: flex; justify-content: space-between; align-items: flex-end; }
+            
+            .data-box { background: var(--box-bg); border: 1px solid var(--accent-color); padding: 1rem; margin: 1rem 0; font-size: 0.9rem; font-family: monospace; }
+
+            .section-title { color: var(--accent-color); font-weight: bold; font-size: 0.9rem; margin-top: 1.5rem; margin-bottom: 0.5rem; display: flex; align-items: center; }
+            .section-title::before { content: "■"; margin-right: 0.5rem; font-size: 0.8rem; }
+
+            #story-content { min-height: 400px; text-align: justify; }
+            #story-content p { margin-bottom: 1.5em; }
+
+            .pagination { display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; padding-top: 1rem; border-top: 1px dashed var(--accent-color); }
+            .btn { 
+                background: white; border: 1px solid var(--accent-color); color: var(--accent-color);
+                padding: 0.5rem 1.5rem; font-family: 'Share Tech Mono', monospace; cursor: pointer; transition: all 0.2s;
+                text-transform: uppercase; font-weight: bold; letter-spacing: 1px;
+            }
+            .btn:hover:not(:disabled) { background: var(--accent-color); color: white; box-shadow: 0 0 15px var(--accent-dim); }
+            .btn:disabled { opacity: 0.3; cursor: not-allowed; border-color: #94a3b8; color: #94a3b8; }
+            .page-indicator { font-family: 'Share Tech Mono', monospace; color: #64748b; font-size: 1.2rem; }
+            
+            .footer-note { margin-top: auto; padding-top: 2rem; font-size: 0.8rem; color: #64748b; border-top: 1px solid var(--border-color); text-align: justify; }
+            
+            /* Animation */
+            @keyframes pulse-blue {
+                0%, 100% { opacity: 1; text-shadow: 0 0 5px var(--accent-color); }
+                50% { opacity: 0.7; text-shadow: none; }
+            }
+            .risk-value-critical { 
+                color: var(--accent-color); font-weight: bold; 
+                animation: pulse-blue 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            }
+            
+            @media (max-width: 600px) {
+                .reader-container { padding: 1.5rem; }
+                .stamp-top-secret { font-size: 1rem; top: 1rem; right: 1rem; }
+            }
+          
+    </style>
+</head>
+<body>
+
+<div class="reader-container">
+    <div class="stamp-top-secret">CONFIDENTIAL</div>
+
+    <div class="meta-info">
+        <div>
+            FILE_ID: NOVEL-7749-X<br>
+            DATE: 2026-01-23<br>
+            AUTH: ARCHIVE KEEPER
+        </div>
+        <div class="text-right" style="margin-left: auto;">
+            <span style="background:#e0f2fe; color:#0369a1; padding:2px 8px; border-radius:4px; font-size:10px; font-weight:bold;">ACCESS GRANTED</span>
+        </div>
+    </div>
+
+    <h1>【Presentation.】</h1>
+
+    <div class="data-box" style="display:flex; justify-content:space-between;">
+        <div>
+            <strong>SUBJECT: STORY-04</strong><br>
+            NAME: The Secret Story
+        </div>
+        <div style="text-align:right;">
+            LEVEL: <span class="risk-value-critical">CLASSIFIED</span>
+        </div>
+    </div>
+    <div class="section-title">■ LOG DATA</div>
+    
+    <!-- Story Content Area -->
+    <div id="story-content">
+        <!-- Content will be injected here -->
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+        <button id="btn-prev" class="btn" onclick="changePage(-1)">&lt; PREV</button>
+        <span id="page-indicator" class="page-indicator">01 / --</span>
+        <button id="btn-next" class="btn" onclick="changePage(1)">NEXT &gt;</button>
+    </div>
+
+    <div class="footer-note">
+        <p><strong>REMARKS:</strong><br>WARNING: 本データの内容を無許可で複製・転載することを固く禁ず。違反者は規定により処分される。</p>
+    </div>
+</div>
+
+<script>
+    // Embedded Story Data
+    const pages = ["<p>街のメインストリートは、太陽が降り注ぎ、賑やかな喧騒に包まれていた。ナックルズ・ザ・エキドゥナは、巨大な紙袋を両手に幾つも下げ、苛立ちを隠せずにいた。</p><p>「もう何時間このザマだと思って――」</p><p>ナックルズは、隣のカフェの壁にもたれかかり、ため息をついた。紙袋の中には、エミーが厳選したらしい、大量のファンシーな日用品が詰まっていた。なぜこんな女子向けの買い物に付き合わされているのか、ナックルズは理解できていない。</p><p>目の前にいるエミー・ローズは、鮮やかなピンクのワンピースを手に持ち、真剣な表情で鏡と睨めっこしていた。</p><p>「ちょっと待ってよ、ナックルズ！これは真剣な問題なの。どうしてか分かるかしら？」</p><p>エミーはクルッと振り返り、ナックルズに微笑みかけた。その笑顔は元気いっぱいで、ナックルズの不機嫌を全く気にしていない様子だった。</p><p>「ねぇ、ナックルズ。これ、アタシに似合うかなぁ？いつもと違う雰囲気だけど」</p><p>「知るか。ピンクなら何でも同じだろ」</p><p>ナックルズはぶっきらぼうに答えた。精神的に疲労困憊で、正直、色などどうでもよかった。島での収穫や、エッグマンとの戦闘の方がよっぽどマシだと心底思っていた。</p><p>しかし、エミーはナックルズの返答を否定的なものとは捉えなかった。</p><p>「えー、そうかしら？でも、ナックルズが『知るか』って言ったってことは、悪くないってことよね！アナタ、本当に気に入らない時は、もっと声を荒げるもの」</p><p>「何を勝手に解釈してんだ、お前は！」</p><p>「ふふ、ありがとう！じゃあ、これに決めるわ」</p><p>エミーは機嫌よく会計へと向かっていった。ナックルズは肩を落とす。どうやら、自分の言葉がエミーにとっては前向きなサインに変換されてしまうらしい……と。</p><p>会計を終え、再び重くなった荷物をナックルズが持ち、二人は次の店へ向かった。ナックルズは足早に歩を進めたが、エミーは突然立ち止まった。</p>","<p>「あ、ナックルズ！ちょっと見て！あの店、新しいプロテインバーを売ってるわよ！」</p><p>「プロテインバー？お前がそんなの買うのかよ」</p><p>「違うわ。これはアナタのよ」</p><p>エミーはナックルズに、オレンジ色にパッケージされた、いかにも高カロリーそうなバーを差し出した。</p><p>「ソニックから聞いてるの、ご飯がヘルシーなのはいいけど毎日はよくないんだから！でもソニックが言うと対抗しちゃって話聞かないんでしょ〜？」</p><p>ナックルズは驚いて目を丸くした。――ソニックの名が出た瞬間、ガシガシと頭を掻いてバツの悪い顔を見せる。</p><p>「……信じらんねぇ、親かなんかかよ」</p><p>「これくらいフツーよ。アタシだってナックルズ倒れてないかな、てたまに思うんだから、どんなに強かったって、それとこれは関係ないもんなの、分かった？」</p><p>「いらねぇ心配してくれんな――」</p><p>エミーは真っ直ぐな瞳でナックルズを見つめた。その眼差しは、彼のぶっきらぼうな表情ではなく、その内にある実直な優しさを見抜いているようだった。</p><p>ナックルズは「うっ……」とうめきつつ、プロテインバーをひったくるように受け取る。</p><p>「わーったよ、ありがたく頂戴するぜ、これ食ってもっと荷物持て、てか？上等だ」</p><p>「分かってるじゃ〜ん！！安心して、ランチも奢ったげるわ」</p><p>エミーは楽しそうに笑った。</p><p>「じゃあ、最後に寄りたいお店があるの！」</p><p>「マジでまだあるのかよ」</p><p>ナックルズは文句を言いつつも、エミーの差し出したプロテインバーの包みを開け、一口かじった。</p><p>「……悪くねぇ味だな」</p><br><p>二人は再び、賑やかな街の雑踏の中へと消えていった。</p><p>お互いに世話がかかり、不満を言い合いながらも、彼らの間には、温かな信頼関係が根付いていた。</p><p>しかし、数歩進んだところで、エミーが突然立ち止まり、ナックルズをじっと見つめた。</p><p>ナックルズはムッと眉間をひそめる。 </p><p>「なんだ、エミー。変な顔だな。早く行くぞ」</p><p>「誰の顔が変ですって？！じゃないわ、ねぇ、ナックルズ。アタシ、前から思ってたんだけど」 </p><p>エミーはいつになく真面目なトーンで言った。</p><p>「だからなんだっつの。エッグマンの秘密基地でも見つけたのか？」</p>","<p>「ア ン タのこと！」</p><p> エミーは少し声を落とした。 </p><p>「もったいないって思うのよね」</p><p>ナックルズは驚き、プロテインバーを齧る動きが止まった。 </p><p>「？――何の話だよ、俺の時間は確かにもったいねぇ扱い受けてるが」</p><p>「そういうところが、もうモテない男の発言なのよ！」</p><p>エミーはぴしゃりと言い放った。</p><br><p>エミーが手鏡をズイッと持ち上げる。</p><p>「よく見て？アンタ顔立ちが整っているじゃない」</p><p>ナックルズはきらりと反射した光が目に入り一段と眉間にシワが寄った顔になるも、エミーは構わず続けた。</p><p>「何しやがる、危ねぇな、お前」</p><p>「赤くて長い髪に紫の目もよ。中々見ないし綺麗――ずっと言ってやりたかったんだから！」</p><p>エミーは手鏡をさらに近づけて、ナックルズの瞳をアップにした。なぜか得意げだ。</p><p>ナックルズは何が起きているのか全く理解できなかった。疲労が新たな次元に突入していく……。</p><p>「考えたこともねぇ、一族じゃ貧相な方だ――パワーじゃ負けねぇけどな」</p><p>ナックルズはエミーの品評を歯牙にもかけずにまたプロテインバーを齧り始めた。</p><p>「ンも〜！！！！これだから〜！！アタシが綺麗って言ってるんだからそうなの！！！アンタのポテンシャルを磨けば殴らなくたって色んな奴をギャフンと言わせられるのになぁ〜」</p><br><p>「んだよ、ロボットに見た目の良し悪しが分かるかよ、殴ってなんぼだろ」</p><p>あと一口サイズとなったプロテインバーはナックルズの口に放り込まれた。くしゃり――と丸められる包装。</p><p>「第一誰が褒めんだよ俺の見た目磨いてよ」</p><p>「皆よ！みーんな！！！無自覚美人ってほんと！！！これね！！」</p><p>「いらねぇ、しゃらつくのはお前みたいなのでお似合いだっつの」</p><p>「アタシが美人でかわいいのはこの世の常識ですけどー？」</p><p>「……」</p><p>「……なんなのよ！とにかくね、もっと自分の魅力に気づいて大事にしてあげたってバチなんて当たらないんだから」</p><p>「言いてぇことがよく分かんねぇけど、エミーが俺のこと買ってるてのは分かった。別に悪い気はしねぇよ」</p><p>エミーが口元に手を当てて目を丸くする。ナックルズはもう何も分からない。</p><p>「そ、それよ！！――その笑い方！！その感じ！！すごくかわいいわ！！」</p><p>「かわいいだぁ？！ふ、ふざけんなよッ！！」</p><p>「ねぇ、このリップ、それとね日焼け止めあげるわよ！アンタ焼けやすいんでしょ！？結構肌白いじゃない！」</p><p>ナックルズのさげている大袋に腕を突っ込んで的確に化粧品だのケア用品などを取り出すエミーの圧にナックルズは放心状態になるのだった……。</p><br><p>「こ、こいつをなんとかしてくれ、誰でもいいからよ……」</p>","<p>――しばらくの間、ナックルズのビジュアルが映えた瞬間……にハマったエミーはそのたびに顔を輝かせるようになり、恐ろしい速さでナックルズの顔から表情が消えることとなる。</p><br><p>「――⁈ナッコ、急に真顔になるのやめてくれ！なんか、ダメージくるだろ」</p><p>「あいつに言え、俺はあいつを絶対に喜ばせるわけにゃいかねぇんだよ」</p><p>「エミー……話聞こうか」</p><br><p>「やだ、ソニック！話聞いちゃうとアンタも逃げられないわよ、隣のハリモグラのポテンシャルに気づいちゃったらね――」</p><p>「――しかたないな……1デートで手を打つぜエミー」</p><br><p>さらにしばらく\"ナックルズの死んだ表情筋\"で巷は密かに持ちきりになった……とかなんとか。</p>"];
+    let currentPage = 0;
+
+    const contentDiv = document.getElementById('story-content');
+    const indicator = document.getElementById('page-indicator');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+
+    function renderPage() {
+        contentDiv.style.opacity = 0;
+        setTimeout(() => {
+            contentDiv.innerHTML = pages[currentPage];
+            indicator.innerText = `${String(currentPage + 1).padStart(2, '0')} / ${String(pages.length).padStart(2, '0')}`;
+            
+            btnPrev.disabled = currentPage === 0;
+            btnNext.disabled = currentPage === pages.length - 1;
+            btnNext.innerText = currentPage === pages.length - 1 ? "END" : "NEXT >";
+            
+            contentDiv.style.opacity = 1;
+            window.scrollTo(0, 0);
+        }, 200);
+    }
+
+    function changePage(delta) {
+        const newPage = currentPage + delta;
+        if (newPage >= 0 && newPage < pages.length) {
+            currentPage = newPage;
+            renderPage();
+        }
+    }
+
+    contentDiv.style.transition = "opacity 0.2s ease-in-out";
+    renderPage();
+</script>
+
+</body>
+</html>
